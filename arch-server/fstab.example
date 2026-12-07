@@ -1,0 +1,19 @@
+# Additional fstab entries for the Arch/Omarchy server's data drives.
+# The root filesystem (btrfs on LUKS /dev/mapper/root) and /boot (eMMC vfat) are
+# set up by the Omarchy installer and are not included here.
+#
+# Replace UUIDs with the actual values from `blkid` on the target machine.
+# The /mnt/Backups and /mnt/1TB drives are exFAT — ownership comes from mount
+# options (uid/gid), not filesystem permissions.
+
+# 4TB exFAT — Backups / media overflow
+/dev/disk/by-uuid/<BACKUPS-UUID> /mnt/Backups exfat nosuid,nodev,nofail,uid=1000,gid=1000,fmask=0022,dmask=0022,x-gvfs-show,x-gvfs-name=Backups 0 0
+
+# 2TB ext4 — Games (ROMs for RomM, eXo collections)
+/dev/disk/by-uuid/<2TB-UUID> /mnt/2TB auto nosuid,nodev,nofail,x-gvfs-show,x-gvfs-name=2TB 0 0
+
+# 1TB exFAT — primary media (Movies, TV)
+/dev/disk/by-uuid/<1TB-UUID> /mnt/1TB exfat nosuid,nodev,nofail,uid=1000,gid=1000,fmask=0022,dmask=0022,x-gvfs-show,x-gvfs-name=1TB 0 0
+
+# Btrfs swapfile for system hibernation
+/swap/swapfile none swap defaults,pri=0 0 0

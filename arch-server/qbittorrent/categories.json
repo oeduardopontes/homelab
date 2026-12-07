@@ -1,0 +1,18 @@
+{
+    "Movies": {
+        "download_path": null,
+        "inactive_seeding_time_limit": -2,
+        "ratio_limit": -2,
+        "save_path": "/mnt/1TB/Media/Movies",
+        "seeding_time_limit": -2,
+        "share_limit_action": "Default"
+    },
+    "Shows": {
+        "download_path": null,
+        "inactive_seeding_time_limit": -2,
+        "ratio_limit": -2,
+        "save_path": "/mnt/1TB/Media/TV",
+        "seeding_time_limit": -2,
+        "share_limit_action": "Default"
+    }
+}
