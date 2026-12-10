@@ -105,6 +105,11 @@ automatically with the graphical session.
 - Check status: `systemctl --user status app-dev.lizardbyte.app.Sunshine.service`
 - Restart: `systemctl --user restart app-dev.lizardbyte.app.Sunshine.service`
 - Admin UI: `https://<arch-host>.local:47990`
+- Headless capture: uses `capture = wlr` + `~/.local/bin/sunshine-wake.sh` in
+  `~/.config/sunshine/sunshine.conf` (do not put `$(...)` inline in
+  `sunshine.conf`, because Sunshine expands `$...` variables before execution)
+  and `HEADLESS-1` in `~/.config/hypr/autostart.lua` (see
+  `arch-server/sunshine/` and `arch-server/hypr/`).
 
 Do not stop Sunshine from a system-level `systemctl` call — it runs in the user
 session scope. Note that disabling the desktop environment via

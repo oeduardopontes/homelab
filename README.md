@@ -32,6 +32,8 @@ Also includes personal dotfiles: see [`dotfiles/`](dotfiles/README.md) (chezmoi-
 │   ├── romm/                   #   RomM Docker Compose + env template
 │   ├── samba/                  #   Samba smb.conf for arch-server
 │   ├── qbittorrent/            #   qBittorrent conf + categories for arch-server
+│   ├── sunshine/               #   Sunshine config + DPMS wake script
+│   ├── hypr/                   #   Hyprland autostart (headless virtual display)
 │   ├── ufw/                    #   UFW firewall rules script
 │   ├── disable-desktop.sh      #   Switch arch-server to headless mode (stops SDDM)
 │   ├── enable-desktop.sh       #   Re-enable SDDM + Hyprland desktop
@@ -160,7 +162,17 @@ running as a **user-level** systemd service. It allows Moonlight clients on the 
 to stream the desktop.
 
 The service unit is `app-dev.lizardbyte.app.Sunshine.service` (enabled in the user
-session). No custom `sunshine.conf` exists — it uses defaults.
+session). For headless / monitor-asleep streaming on Hyprland:
+
+- [`arch-server/hypr/autostart.lua`](arch-server/hypr/autostart.lua) creates a
+  virtual output (`HEADLESS-1`) on login so Moonlight still works with no
+  physical monitor attached.
+- [`arch-server/sunshine/sunshine.conf`](arch-server/sunshine/sunshine.conf)
+  switches capture to Wayland (`capture = wlr`) and runs
+  [`arch-server/sunshine/sunshine-wake.sh`](arch-server/sunshine/sunshine-wake.sh)
+  (`~/.local/bin/sunshine-wake.sh`) in `global_prep_cmd` to wake DPMS before a
+  stream starts. Replace `<USER>` with your Linux username when copying
+  `sunshine.conf` to `~/.config/sunshine/sunshine.conf`.
 
 **Admin UI:** `https://<arch-host>.local:47990` (first-time pairing via browser).
 
